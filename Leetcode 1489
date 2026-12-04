@@ -1,0 +1,90 @@
+class DSU {
+    vector<int> parent;
+    vector<int> size;
+public:
+    DSU(int n) {
+        parent.resize(n, -1);
+        size.resize(n, 1);
+        for(int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
+    int getParent(int u) {
+        if(parent[u] == u) {
+            return u;
+        }
+        return parent[u] = getParent(parent[u]);
+    }
+    bool unite(int u, int v) {
+        int pu = getParent(u);
+        int pv = getParent(v);
+        if(pu == pv) {
+            return false;
+        }
+        if(size[pu] > size[pv]) {
+            parent[pv] = pu;
+            size[pu] += size[pv];
+        }
+        else {
+            parent[pu] = pv;
+            size[pv] += size[pu];
+        }
+        return true;
+    }
+};
+class Solution {
+public:
+    pair<int,int> solve(vector<vector<int>>& edges, int m,
+                        int skip, int choose, int n) {
+        DSU dsu(n);
+        int wt = 0;
+        int cnt = 0;
+        if(choose != -1) {
+            int u = edges[choose][0];
+            int v = edges[choose][1];
+            int w = edges[choose][2];
+            dsu.unite(u, v);
+            wt += w;
+            cnt++;
+        }
+        for(int i = 0; i < m; i++) {
+            if(skip == i || choose == i) {
+                continue;
+            }
+            int u = edges[i][0];
+            int v = edges[i][1];
+            int w = edges[i][2];
+            if(dsu.unite(u, v)) {
+                wt += w;
+                cnt++;
+            }
+        }
+        return {wt, cnt};
+    }
+    vector<vector<int>> findCriticalAndPseudoCriticalEdges(
+        int n, vector<vector<int>>& edges) {
+        int m = edges.size();
+        for(int i = 0; i < m; i++) {
+            edges[i].push_back(i);
+        }
+        sort(edges.begin(), edges.end(),
+            [](vector<int>& a, vector<int>& b) {
+                return a[2] < b[2];
+            });
+        vector<int> critical;
+        vector<int> pseudoCritical;
+        int minwt = solve(edges, m, -1, -1, n).first;
+        for(int i = 0; i < m; i++) {
+            auto it = solve(edges, m, i, -1, n);
+            if(it.first > minwt || it.second != n - 1) {
+                critical.push_back(edges[i][3]);
+                continue;
+            }
+            it = solve(edges, m, -1, i, n);
+            if(it.first == minwt && it.second == n - 1) {
+                pseudoCritical.push_back(edges[i][3]);
+            }
+        }
+        return {critical, pseudoCritical};
+    }
+};
