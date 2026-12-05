@@ -1,0 +1,30 @@
+class Solution {
+public:
+    string decryptMessage(string s) {
+        string ans="";
+        int i=0;
+        while(i<s.size()){
+            int shift=0;
+            int j=i;
+            while(j<s.size()&&s[j]!='#'){
+                j++;
+            }
+            int end=j;
+            j++;
+            while(j<s.size()&&isdigit(s[j])){
+                shift=shift*10+s[j]-'0';
+                j++;
+            }
+            shift%=26;
+            for(int k=i;k<end;k++){
+                ans+='a'+(s[k]-'a'-shift+26)%26;
+            }
+            i=j;
+            if(i<s.size()&&s[i]==' '){
+                ans+=' ';
+                i++;
+            }
+        }
+        return ans;
+    }
+};
