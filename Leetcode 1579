@@ -1,0 +1,110 @@
+
+class DSU {
+    vector<int> parentAlice, parentBob;
+    vector<int> sizeAlice, sizeBob;
+
+public:
+    DSU(int n) {
+        parentAlice.resize(n + 1);
+        parentBob.resize(n + 1);
+
+        sizeAlice.resize(n + 1, 1);
+        sizeBob.resize(n + 1, 1);
+
+        for (int i = 1; i <= n; i++) {
+            parentAlice[i] = i;
+            parentBob[i] = i;
+        }
+    }
+
+    int findAlice(int node) {
+        if (parentAlice[node] == node)
+            return node;
+
+        return parentAlice[node] =
+            findAlice(parentAlice[node]);
+    }
+
+    int findBob(int node) {
+        if (parentBob[node] == node)
+            return node;
+
+        return parentBob[node] =
+            findBob(parentBob[node]);
+    }
+
+    bool unionAlice(int u, int v) {
+        u = findAlice(u);
+        v = findAlice(v);
+
+        if (u == v) return false;
+
+        if (sizeAlice[u] < sizeAlice[v])
+            swap(u, v);
+
+        parentAlice[v] = u;
+        sizeAlice[u] += sizeAlice[v];
+
+        return true;
+    }
+
+    bool unionBob(int u, int v) {
+        u = findBob(u);
+        v = findBob(v);
+
+        if (u == v) return false;
+
+        if (sizeBob[u] < sizeBob[v])
+            swap(u, v);
+
+        parentBob[v] = u;
+        sizeBob[u] += sizeBob[v];
+
+        return true;
+    }
+};
+
+class Solution {
+public:
+    int maxNumEdgesToRemove(int n, vector<vector<int>>& edges) {
+
+        sort(edges.rbegin(), edges.rend());
+
+        DSU dsu(n);
+
+        int take = 0;
+
+        for (int i = 0; i < edges.size(); i++) {
+            int type = edges[i][0];
+            int u = edges[i][1];
+            int v = edges[i][2];
+
+            if (type == 3) {
+                bool a = dsu.unionAlice(u, v);
+                bool b = dsu.unionBob(u, v);
+
+                if (a || b)
+                    take++;
+            }
+            else if (type == 2) {  
+                if (dsu.unionBob(u, v))
+                    take++;
+            }
+            else if (type == 1) {
+                if (dsu.unionAlice(u, v))
+                    take++;
+            }
+        }
+
+        int aliceRoot = dsu.findAlice(1);
+        int bobRoot = dsu.findBob(1);
+
+        for (int i = 2; i <= n; i++) {
+            if (dsu.findAlice(i) != aliceRoot ||
+                dsu.findBob(i) != bobRoot)
+                return -1;
+        }
+
+        return edges.size() - take;
+    }
+};
