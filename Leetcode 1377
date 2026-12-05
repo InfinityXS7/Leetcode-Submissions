@@ -1,0 +1,49 @@
+class Solution {
+public:
+    double solve(int curr, int target, int n, int time,
+                 vector<vector<int>>& adj, vector<int>& visited, double p) {
+        if (time == 0) {
+            return curr == target ? p : 0.0;
+        }
+        if (curr == target) {
+            int len = 0;
+            for (int x : adj[curr]) {
+                if (!visited[x]) len++;
+            }
+            if (len == 0) return p;
+            return 0.0;
+        }
+        visited[curr] = 1;
+        int len = 0;
+        for (int x : adj[curr]) {
+            if (!visited[x]) len++;
+        }
+        if (len == 0) {
+            visited[curr] = 0;
+            return 0.0;
+        }
+        double success = 0.0;
+        for (int x : adj[curr]) {
+            if (!visited[x]) {
+                visited[x] = 1;
+                success += solve(x, target, n, time - 1,
+                                 adj, visited, p / len);
+                visited[x] = 0;
+            }
+        }
+        visited[curr] = 0;
+        return success;
+    }
+    double frogPosition(int n, vector<vector<int>>& edges, int t, int target) {
+        vector<vector<int>> adj(n + 1);
+        for (int i = 0; i < edges.size(); i++) {
+            int u = edges[i][0];
+            int v = edges[i][1];
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+        }
+        vector<int> visited(n + 1, 0);
+        visited[1] = 1;
+        return solve(1, target, n, t, adj, visited, 1.0);
+    }
+};
