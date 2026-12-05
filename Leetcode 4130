@@ -1,0 +1,24 @@
+class Solution {
+public:
+    int candyDistribution(int numAdults, int numChildren) {
+        int t=0;
+        numChildren+=1;
+        while(numChildren!=0){
+            int removeA=min(4,numAdults);
+            int removeB=min(8,numChildren);
+            if(numAdults<4){
+                removeB+=min(numChildren-removeB,4-numAdults);
+            }
+            if(numChildren<8){
+                removeA+=min(numAdults-removeA,8-numChildren);
+            }
+            numAdults-=removeA;
+            numChildren-=removeB;
+            if(numChildren==0){
+                return t;
+            }
+            t+=5;
+        }
+        return t;
+    }
+};
