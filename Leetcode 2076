@@ -1,0 +1,166 @@
+
+// class DSU {
+// public:
+//     vector<int> parent;
+//     vector<int> size;
+
+//     DSU(int n) : parent(n), size(n, 1) {
+//         for (int i = 0; i < n; ++i) {
+//             parent[i] = i;
+//         }
+//     }
+
+//     int find(int x) {
+//         if (parent[x] == x) return x;
+//         return find(parent[x]);
+//     }
+
+//     bool unite(int a, int b) {
+//         int pa = find(a);
+//         int pb = find(b);
+
+//         if (pa == pb) return false;
+
+//         if (size[pa] < size[pb]) {
+//             parent[pa] = pb;
+//             size[pb] += size[pa];
+//         }
+//         else {
+//             parent[pb] = pa;
+//             size[pa] += size[pb];
+//         }
+
+//         return true;
+//     }
+// };
+
+// class Solution {
+// public:
+//     vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {
+
+//         DSU dsu(n);
+//         vector<bool> result(requests.size());
+
+//         for (int i = 0; i < requests.size(); i++) {
+
+//             int u = requests[i][0];
+//             int pu = dsu.find(u);
+//             int su = dsu.size[pu];
+
+//             int v = requests[i][1];
+//             int pv = dsu.find(v);
+//             int sv = dsu.size[pv];
+
+//             bool valid = true;
+
+//             dsu.unite(u, v);
+
+//             for (int j = 0; j < restrictions.size(); j++) {
+//                 int u = restrictions[j][0];
+//                 int v = restrictions[j][1];
+
+//                 if (dsu.find(u) == dsu.find(v)) {
+//                     valid = false;
+//                     break;
+//                 }
+//             }
+
+//             if (!valid && pu != pv) {
+//                 dsu.size[pu] = su;
+//                 dsu.size[pv] = sv;
+//                 dsu.parent[pu] = pu;
+//                 dsu.parent[pv] = pv;
+//             }
+
+//             result[i] = valid;
+//         }
+
+//         return result;
+//     }
+// };
+
+
+
+
+
+class DSU {
+public:
+    vector<int> parent;
+    vector<int> size;
+
+    DSU(int n) : parent(n), size(n, 1) {
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+    }
+
+    int find(int x) {
+        if (parent[x] == x) return x;
+        return parent[x] = find(parent[x]);
+    }
+
+    bool unite(int a, int b) {
+        int pa = find(a);
+        int pb = find(b);
+
+        if (pa == pb) return false;
+
+        if (size[pa] < size[pb]) {
+            parent[pa] = pb;
+            size[pb] += size[pa];
+        }
+        else {
+            parent[pb] = pa;
+            size[pa] += size[pb];
+        }
+
+        return true;
+    }
+};
+
+class Solution {
+public:
+    vector<bool> friendRequests(int n, vector<vector<int>>& restrictions, vector<vector<int>>& requests) {
+
+        DSU dsu(n);
+        vector<bool> result(requests.size());
+
+        for (int i = 0; i < requests.size(); i++) {
+
+            int u = requests[i][0];
+            int pu = dsu.find(u);
+
+            int v = requests[i][1];
+            int pv = dsu.find(v);
+
+            bool valid = true;
+
+            if (pu == pv) {
+                result[i] = true;
+                continue;
+            }
+
+            for (int j = 0; j < restrictions.size(); j++) {
+
+                int u = restrictions[j][0];
+                int v = restrictions[j][1];
+
+                if ((dsu.find(u) == pu && dsu.find(v) == pv) ||
+                    (dsu.find(u) == pv && dsu.find(v) == pu)) {
+
+                    valid = false;
+                    break;
+                }
+            }
+
+            if (valid) {
+                dsu.unite(u, v);
+            }
+
+            result[i] = valid;
+        }
+
+        return result;
+    }
+};
+
