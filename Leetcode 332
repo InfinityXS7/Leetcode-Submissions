@@ -1,0 +1,55 @@
+// class Solution {
+// public:
+//     vector<string> path;
+//     void dfs(string start, unordered_map<string,vector<string>>& adj, vector<string>& curr, int total) {
+//         if(curr.size() == total + 1) {
+//             if(path.empty() || curr < path) {
+//                 path = curr;
+//             }
+//             return;
+//         }
+//         for(int i = 0; i < adj[start].size(); i++) {
+//             string next = adj[start][i];
+//             if(next == "") continue;
+//             adj[start][i] = "";
+//             curr.push_back(next);
+//             dfs(next, adj, curr, total);
+//             curr.pop_back();
+//             adj[start][i] = next;
+//         }
+//     }
+//     vector<string> findItinerary(vector<vector<string>>& tickets) {
+//         unordered_map<string,vector<string>> adj;
+//         for(auto &t : tickets) {
+//             adj[t[0]].push_back(t[1]);
+//         }
+//         vector<string> curr = {"JFK"};
+//         dfs("JFK", adj, curr, tickets.size());
+//         return path;
+//     }
+// };
+
+
+
+
+class Solution {
+public:
+    unordered_map<string, priority_queue<string, vector<string>, greater<string>>> adj;
+    vector<string> ans;
+    void dfs(string node) {
+        while(!adj[node].empty()) {
+            string next = adj[node].top();
+            adj[node].pop();
+            dfs(next);
+        }
+        ans.push_back(node);
+    }
+    vector<string> findItinerary(vector<vector<string>>& tickets) {
+        for(auto &t : tickets) {
+            adj[t[0]].push(t[1]);
+        }
+        dfs("JFK");
+        reverse(ans.begin(), ans.end());
+        return ans;
+    }
+};
