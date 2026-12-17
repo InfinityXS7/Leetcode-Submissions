@@ -1,0 +1,37 @@
+class Solution {
+public:
+    int lengthLongestPath(string input) {
+        int ans = 0;
+        int n = input.size();
+        stack<pair<int,int>> s;
+        s.push({-1, 0});
+        int st = 0;
+        while(st < n) {
+            int depth = 0;
+            while(st < n && input[st] == '\t') {
+                depth++;
+                st++;
+            }
+            int len = 0;
+            bool file = false;
+            while(st < n && input[st] != '\n') {
+                if(input[st] == '.') {
+                    file = true;
+                }
+                len++;
+                st++;
+            }
+            while(s.top().first >= depth) {
+                s.pop();
+            }
+            if(file) {
+                ans = max(ans, s.top().second + len);
+            }
+            else {
+                s.push({depth, s.top().second + len + 1});
+            }
+            st++;
+        }
+        return ans;
+    }
+};
