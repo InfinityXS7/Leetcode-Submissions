@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        if(s==""){
+            return 0;
+        }
+        vector<int>v(256,-1);
+        int i=0;
+        int n=s.size();
+        int j=0;
+        int len=INT_MIN;
+        while(j<n){
+            char c=s[j];
+            if(v[c]>=i){
+                i=v[c]+1;
+            }
+            v[c]=j;
+            len=max(len,j-i+1);
+            j++;
+        }
+        return len;
+    }
+};
