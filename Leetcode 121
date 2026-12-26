@@ -1,0 +1,15 @@
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int n=prices.size();
+        int rm=prices[n-1];
+        int prft=0;
+        for(int i=n-2;i>=0;i--){
+            if(rm<=prices[i]){
+                rm=prices[i];
+            }
+            prft=max(prft,rm-prices[i]);
+        }
+        return prft;
+    }
+};
