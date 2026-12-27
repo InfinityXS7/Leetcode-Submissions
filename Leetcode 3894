@@ -1,0 +1,16 @@
+class Solution {
+public:
+    string trafficSignal(int timer) {
+        int ans=timer;
+        if(ans==0){
+            return "Green";
+        }
+        if(ans==30){
+            return "Orange";
+        }
+        if(ans<=90&&ans>30){
+            return "Red";
+        }
+        return "Invalid";
+    }
+};
