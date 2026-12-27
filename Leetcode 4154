@@ -1,0 +1,24 @@
+class Solution {
+public:
+    long long findPermutationDifference(string s, string t) {
+        vector<vector<int>>v1(26);
+        vector<vector<int>>v2(26);
+        for(int i=0;i<s.size();i++){
+            char s1=s[i];
+            char s2=t[i];
+            v1[s1-'a'].push_back(i);
+            v2[s2-'a'].push_back(i);
+        }
+        long long ans=0;
+        for(int i=0;i<26;i++){
+            if(v1[i].size()!=0){
+                sort(v1[i].begin(),v1[i].end());
+                sort(v2[i].begin(),v2[i].end());
+                for(int j=0;j<v1[i].size();j++){
+                    ans+=(abs(v1[i][j]-v2[i][j]));
+                }
+            }
+        }
+        return ans;
+    }
+};
