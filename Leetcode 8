@@ -1,0 +1,53 @@
+class Solution {
+public:
+    int myAtoi(string s) {
+        long long ans = 0;
+        int sign = 1;
+        bool nonzerodigit = false;
+        char prev = '*';
+        for (char c : s) {
+            if (c == ' ') {
+                if ((prev >= '0' && prev <= '9') || prev == '-' || prev == '+') {
+                    break;
+                }
+                continue;
+            }
+            if (c == '-') {
+                if ((prev >= '0' && prev <= '9') || prev == '-' || prev == '+') {
+                    break;
+                }
+                sign = -1;
+                prev = c;
+                continue;
+            }
+            if (c == '+') {
+                if ((prev >= '0' && prev <= '9') || prev == '-' || prev == '+') {
+                    break;
+                }
+                sign = 1;
+                prev = c;
+                continue;
+            }
+            if (c == '0' && nonzerodigit == false) {
+                prev = c;
+                continue;
+            }
+            if (c >= '0' && c <= '9') {
+                if (c >= '1') {
+                    nonzerodigit = true;
+                }
+                ans = ans * 10 + (c - '0');
+                if (sign == 1 && ans > INT_MAX) {
+                    return INT_MAX;
+                }
+                if (sign == -1 && -ans < INT_MIN) {
+                    return INT_MIN;
+                }
+                prev = c;
+                continue;
+            }
+            break;
+        }
+        return (ans * sign);
+    }
+};
