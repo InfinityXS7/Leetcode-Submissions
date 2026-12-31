@@ -1,0 +1,23 @@
+class Solution {
+public:
+    int findCenter(vector<vector<int>>& edges) {
+        // int n=edges.size();
+        // vector<int>in(n+2,0);
+        // for(auto e:edges){
+        //     in[e[0]]++;
+        //     in[e[1]]++;
+        //     if(in[e[1]]==n-1){
+        //         return e[1];
+        //     }
+        //     if(in[e[0]]==n-1){
+        //         return e[0];
+        //     }
+        // }
+        // return -1;
+
+        if(edges[0][0]==edges[1][0]||edges[0][0]==edges[1][1]){
+            return edges[0][0];
+        }
+        return edges[1][0];
+    }
+};
