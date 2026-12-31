@@ -1,0 +1,36 @@
+class Solution {
+public:
+    int firstMissingPositive(vector<int>& nums) {
+        int j=0;
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]<=0){
+                swap(nums[i],nums[j++]);
+            }
+        }
+        int n=nums.size()-j;
+        for(int k=j;k<nums.size();k++){
+            int z=abs(nums[k]);
+            if(z>=1 && z<=n){
+                nums[j+z-1]=-abs(nums[j+z-1]);
+            }
+        }
+        for(int i=j;i<nums.size();i++){
+            if(nums[i]>0){
+                return i-j+1;
+            }
+        }
+        return n+1;
+
+    // for(int i=0;i<nums.size();i++){
+    //     while(nums[i]>=1&&nums[i]<=nums.size()&&nums[nums[i]-1]!=nums[i]){
+    //         swap(nums[i],nums[nums[i]-1]);
+    //     }
+    // }
+    // for(int i=0;i<nums.size();i++){
+    //     if(nums[i]!=i+1){
+    //         return i+1;
+    //     }
+    // }
+    // return nums.size()+1;
+    }
+};
