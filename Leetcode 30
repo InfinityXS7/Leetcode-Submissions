@@ -1,0 +1,64 @@
+class Solution {
+public:
+    vector<int> findSubstring(string s, vector<string>& words) {
+        unordered_map<string,int> mp;
+        for(string w : words) {
+            mp[w]++;
+        }
+        // int wordsize = words[0].size();
+        // int wordcount = words.size() * wordsize;
+        int n = s.size();
+        vector<int> ans;
+        // for(int i = 0; i + wordcount <= n; i++) {
+        //     unordered_map<string,int> temp;
+        //     bool allFound = true;
+        //     for(int j = i; j < i + wordcount; j += wordsize) {
+        //         string curr = s.substr(j, wordsize);
+        //         if(mp.find(curr) == mp.end()) {
+        //             allFound = false;
+        //             break;
+        //         }
+        //         temp[curr]++;
+        //         if(temp[curr] > mp[curr]) {
+        //             allFound = false;
+        //             break;
+        //         }
+        //     }
+        //     if(allFound) {
+        //         ans.push_back(i);
+        //     }
+        // }
+
+        int k = words.size();
+        int m = words[0].size();
+        for(int i = 0; i < m; i++) {
+            int left = i, count = 0;
+            unordered_map<string,int> seen;
+            for(int right = i; right + m <= n; right += m) {
+                string curr = s.substr(right, m);
+                if(mp.find(curr) == mp.end()) {
+                    seen.clear();
+                    count = 0;
+                    left = right + m;
+                    continue;
+                }
+                seen[curr]++;
+                count++;
+                while(seen[curr] > mp[curr]) {
+                    string temp = s.substr(left, m);
+                    seen[temp]--;
+                    count--;
+                    left += m;
+                }
+                if(count == k) {
+                    ans.push_back(left);
+                    string temp = s.substr(left, m);
+                    seen[temp]--;
+                    count--;
+                    left += m;
+                }
+            }
+        }
+        return ans;
+    }
+};
