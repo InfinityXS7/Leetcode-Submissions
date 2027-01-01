@@ -1,0 +1,72 @@
+// class Solution {
+// public:
+//     bool isMatch(string s, string p) {
+//         int i=0;
+//         int j=0;
+//         while(i<s.size()){
+//             if(j<p.size()&&(s[i]==p[j]||p[j]=='?')){
+//                 i++;
+//                 j++;
+//                 continue;
+//             }
+//             if(j<p.size()&&p[j]=='*'){
+//                 int pst=j+1;
+//                 int ist=i;
+//                 while(pst<p.size()&&!(p[pst]>='a'&&p[pst]<='z')){
+//                     pst++;
+//                 }
+//                 if(pst==p.size()){
+//                     return true;
+//                 }
+//                 char check=p[pst];
+//                 while(ist<s.size()&&s[ist]!=check){
+//                     ist++;
+//                 }
+//                 if(ist==s.size()){
+//                     return false;
+//                 }
+//                 j=pst+1;
+//                 i=ist+1;
+//             }
+//             else{
+//                 return false;
+//             }
+//         }
+//         return j==p.size();
+//     }
+// };
+
+
+
+class Solution {
+public:
+    bool isMatch(string s, string p) {
+        int i = 0, j = 0;
+        int star = -1;
+        int match = 0;
+        while (i < s.size()) {
+            if (j < p.size() &&
+                (s[i] == p[j] || p[j] == '?')) {
+                i++;
+                j++;
+            }
+            else if (j < p.size() && p[j] == '*') {
+                star = j;
+                match = i;
+                j++;
+            }
+            else if (star != -1) {
+                match++;
+                i = match;
+                j = star + 1;
+            }
+            else {
+                return false;
+            }
+        }
+        while (j < p.size() && p[j] == '*') {
+            j++;
+        }
+        return j == p.size();
+    }
+};
