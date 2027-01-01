@@ -1,0 +1,58 @@
+class Solution {
+public:
+    vector<vector<int>> generateMatrix(int n) {
+        // int num=1;
+        // int turn=1;
+        vector<vector<int>>ans(n,vector<int>(n));
+        // int row,col;
+        // row=col=turn-1;
+        // while(turn<=(n+1)/2){
+        //     while(col<n-turn){
+        //         ans[row][col]=num++;
+        //         col++;
+        //     }
+        //     while(row<n-turn){
+        //         ans[row][col]=num++;
+        //         row++;
+        //     }
+        //     while(col>turn-1){
+        //         ans[row][col]=num++;
+        //         col--;
+        //     }
+        //     while(row>turn-1){
+        //         ans[row][col]=num++;
+        //         row--;
+        //     }
+        //     turn++;
+        //     row=col=turn-1;
+        // }
+        // if(n%2!=0){
+        //     ans[n/2][n/2]=num;
+        // }
+
+
+        int top=0;int bottom=n-1;
+        int left=0;int right=n-1;
+        int num=1;
+        while(top<=bottom && left<=right){
+            for(int i=left;i<=right;i++)
+                ans[top][i]=num++;
+            top++;
+            for(int i=top;i<=bottom;i++)
+                ans[i][right]=num++;
+            right--;
+            if(top<=bottom){
+                for(int i=right;i>=left;i--)
+                    ans[bottom][i]=num++;
+                bottom--;
+            }
+            if(left<=right){
+                for(int i=bottom;i>=top;i--)
+                    ans[i][left]=num++;
+                left++;
+            }
+        }
+        return ans;
+
+    }
+};
