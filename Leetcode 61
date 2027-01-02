@@ -1,0 +1,34 @@
+class Solution {
+public:
+    int countNodes(ListNode* head) {
+        int ans = 0;
+        while(head) {
+            ans++;
+            head = head->next;
+        }
+        return ans;
+    }
+    ListNode* rotateRight(ListNode* head, int k) {
+        if(head == NULL || head->next == NULL) {
+            return head;
+        }
+        int n = countNodes(head);
+        k = k % n;
+        if(k == 0) return head;
+        ListNode* first = head;
+        ListNode* nmkNode = head;
+        int i = 0;
+        while(i < n-k-1) {
+            nmkNode = nmkNode->next;
+            i++;
+        }
+        ListNode* newHead = nmkNode->next;
+        ListNode* last = head;
+        while(last->next != NULL) {
+            last = last->next;
+        }
+        last->next = first;
+        nmkNode->next = NULL;
+        return newHead;
+    }
+};
