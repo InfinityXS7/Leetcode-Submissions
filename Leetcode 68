@@ -1,0 +1,50 @@
+class Solution {
+public:
+    vector<string> fullJustify(vector<string>& words, int maxWidth) {
+        int n = words.size();
+        int i = 0;
+        vector<string> ans;
+        while(i < n) {
+            int j = i;
+            int wordlen = 0;
+            int wordcount = 0;
+            while(j < n &&
+                  wordlen + words[j].size() + wordcount <= maxWidth) {
+                wordlen += words[j].size();
+                wordcount++;
+                j++;
+            }
+            int extraspaces = maxWidth - wordlen;
+            string temp = "";
+            if(j == n || wordcount == 1) {
+                for(int k = i; k < j; k++) {
+                    temp += words[k];
+                    if(k != j-1) {
+                        temp += ' ';
+                    }
+                }
+                while(temp.size() < maxWidth) {
+                    temp += ' ';
+                }
+            }
+            else {
+                int space = extraspaces / (wordcount - 1);
+                int add = extraspaces % (wordcount - 1);
+                for(int k = i; k < j; k++) {
+                    temp += words[k];
+                    if(k != j-1) {
+                        int totalspace = space;
+                        if(add > 0) {
+                            totalspace++;
+                            add--;
+                        }
+                        temp += string(totalspace, ' ');
+                    }
+                }
+            }
+            ans.push_back(temp);
+            i = j;
+        }
+        return ans;
+    }
+};
